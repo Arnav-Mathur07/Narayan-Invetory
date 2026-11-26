@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-narayan-bg text-narayan-text antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury Cybernetic Ambient Grid */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(38, 49, 73, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 49, 73, 0.25) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(100, 124, 255, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glassmorphism Luxury Surface */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(21, 28, 46, 0.75) 0%, rgba(13, 18, 32, 0.85) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(38, 49, 73, 0.8);
+}
+
+.glass-panel-elevated {
+  background: linear-gradient(135deg, rgba(27, 37, 57, 0.85) 0%, rgba(21, 28, 46, 0.95) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(50, 65, 96, 0.8);
+}
+
+/* Custom Luxury Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #080B14;
+}
+::-webkit-scrollbar-thumb {
+  background: #263149;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #647CFF;
+}
+
+/* Radar pulse animation for network node indicators */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}

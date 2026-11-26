@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: inventory_db
+    restart: always
+    environment:
+      POSTGRES_USER: inventory_admin
+      POSTGRES_PASSWORD: inventory_secure_password
+      POSTGRES_DB: inventory_optimizer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventory_admin -d inventory_optimizer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inventory_api
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://inventory_admin:inventory_secure_password@db:5432/inventory_optimizer
+      DEFAULT_SERVICE_LEVEL: "0.95"
+      DEFAULT_FORECAST_HORIZON: "30"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
